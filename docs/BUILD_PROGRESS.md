@@ -4,14 +4,18 @@ This is a gated sequential build. A step is complete **only after evidence is ch
 
 | Step | Task | State | Verification to pass |
 |---|---|---|---|
-| 1 | ESP32-S3 N16R8 MQTT AP+STA broker | IN PROGRESS | S3 sketch compiles/flashes; serial shows AP IP and broker; phone detects PRIVA-HOME; home Wi-Fi connected |
+| 1 | ESP32-S3 N16R8 MQTT AP+STA broker | FIRMWARE UPLOADED (user); network MQTT verification pending | S3 sketch compiles/flashes; serial shows AP IP and broker; phone detects PRIVA-HOME; home Wi-Fi connected |
 | 2 | ESP32-C3 MQTT Node 1 + safe 1-relay test | NOT STARTED | Node joins PRIVA-HOME, reports online and receives ON/OFF; no mains connected |
-| 3 | Android MQTT APK + GitHub Actions | NOT STARTED | Build SUCCESS; phone installs APK; connects to local broker |
+| 3 | Android MQTT APK + GitHub Actions | BUILD IN PROGRESS | Build SUCCESS; phone installs APK; connects to local broker |
 | 4 | Auto-discovery, room/switch controls, ACK/voice & avatars | NOT STARTED | Verified on phone with S3 + C3 |
 | 5 | ESP32 DevKit V1 node + multiple rooms | NOT STARTED | Node 2 appears independently and relay states respond |
 | 6 | Secure worldwide remote connectivity | NOT STARTED | App controls device on mobile data outside home LAN through authenticated/encrypted gateway |
 
-## Current instruction: STEP 1
+## Current priority: Android MQTT APK build and install verification (user requested APK-first)
+
+The app has been ported from the previous Priva interface with mood avatar upload and voice commands. MQTT relay publish and subscription have been introduced, but the APK and physical broker connectivity must both be verified. Keep hardware Step 1 network verification pending. The GitHub Actions build should complete before considering APK installation verified.
+
+## Previous hardware instruction: STEP 1
 1. Open `firmware/PrivaS3Broker/PrivaS3Broker.ino` in the **local** Android Arduino editor. Do not commit secrets to public GitHub.
 2. Replace `ENTER_HOME_WIFI_SSID` and `ENTER_HOME_WIFI_PASSWORD` locally with your home 2.4 GHz Wi-Fi details.
 3. Replace the default `AP_PASS` in the S3 sketch with a private password 8+ characters long. Use the same value in future node firmware, but do not post the password in chat or GitHub.
